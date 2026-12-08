@@ -363,6 +363,65 @@
     }
 
         
+    /* Patents & Technology Transfer - Card layout */
+    body.theme-luka #patents ol.bibliography,
+    body.theme-luka #technology-transfer ol.bibliography {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    body.theme-luka #patents ol.bibliography > li,
+    body.theme-luka #technology-transfer ol.bibliography > li {
+      margin: 0;
+      padding: 20px 24px;
+      border: 1px solid var(--luka-hairline);
+      border-radius: 14px;
+      background: transparent;
+    }
+
+    /* Card layout - Mobile */
+    @media (max-width: 600px) {
+      body.theme-luka #patents ol.bibliography > li,
+      body.theme-luka #technology-transfer ol.bibliography > li {
+        padding: 16px;
+      }
+    }
+
+    
+    /* Patents & Technology Transfer - Card layout */
+    body.theme-luka #patents ol.bibliography,
+    body.theme-luka #technology-transfer ol.bibliography {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Patents & Technology Transfer - Card */
+    body.theme-luka #patents ol.bibliography > li,
+    body.theme-luka #technology-transfer ol.bibliography > li {
+      margin: 0;
+      padding: 20px 24px;
+      border: 1px solid var(--luka-hairline);
+      border-radius: 14px;
+      background: transparent;
+    }
+    
+    /* Card layout - Mobile */
+    @media (max-width: 600px) {
+      body.theme-luka #patents ol.bibliography > li,
+      body.theme-luka #technology-transfer ol.bibliography > li {
+        padding: 16px;
+      }
+    }
+
+    
   </style>
   
 </head>
@@ -774,7 +833,7 @@
               </div>
             
               <p class="entry-meta">
-                Application No. 19/839,412
+                Application No. 19839412
                 &middot; October 14, 2026
               </p>
       
@@ -792,9 +851,9 @@
                 <span>비디오 이상 탐지 장치 및 방법</span>
               </div>
             
-              <p class="entry-meta">
+              <!-- <p class="entry-meta">
                 Apparatus and Method for Video Anomaly Detection
-              </p>
+              </p> -->
             
               <div class="author" lang="ko">
                 엄찬호,
@@ -1040,8 +1099,9 @@
             <li>
       
               <div class="title teaching-title">
-                <span>Deep Learning System Design (58761)</span>
                 <span class="teaching-badge">Graduate</span>
+                <span>Deep Learning System Design (58761)</span>
+
               </div>
       
               <p class="entry-meta">
@@ -1061,8 +1121,8 @@
             <li>
       
               <div class="title teaching-title">
-                <span>Artificial Intelligence (17182)</span>
                 <span class="teaching-badge">Undergraduate</span>
+                <span>Artificial Intelligence (17182)</span>
               </div>
       
               <p class="entry-meta">
