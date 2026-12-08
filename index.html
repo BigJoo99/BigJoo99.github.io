@@ -146,7 +146,26 @@
       filter: invert(1);
       opacity: 0.9;
     }
+
         
+    /* Publication link icons */
+    body.theme-luka #publications .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    body.theme-luka #publications .links a i {
+      font-size: 0.9em;
+      color: var(--luka-secondary);
+    }
+    
+    /* Icon hover effect */
+    body.theme-luka #publications .links a:hover i {
+      color: var(--luka-accent-text);
+    }
+
+    
   </style>
 </head>
 <body class="theme-luka">
@@ -310,18 +329,33 @@
                 <p class="entry-meta">
                   <em>AAAI Conference on Artificial Intelligence, 2027</em>
                 </p>
-      
+                    
                 <div class="links">
+                
                   <span class="venue-badge">AAAI 2027</span>
                 
-                  <a href="#" target="_blank" rel="noopener">Paper</a>
+                  <a href="#" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    Paper
+                  </a>
                 
-                  <a href="#" target="_blank" rel="noopener">arXiv</a>
+                  <a href="#" target="_blank" rel="noopener">
+                    <i class="ai ai-arxiv" aria-hidden="true"></i>
+                    arXiv
+                  </a>
                 
-                  <a href="#" target="_blank" rel="noopener">Project Page</a>
-
-                  <a href="#" target="_blank" rel="noopener">Code</a>
+                  <a href="#" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    Code
+                  </a>
+                
+                  <a href="#" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    Project Page
+                  </a>
+                
                 </div>
+
                       
               </div>
             </li>
@@ -580,20 +614,38 @@
       <!-- 04 TECHNOLOGY TRANSFER -->
       <section class="section" id="technology-transfer">
         <h2 class="section-title">Technology Transfer</h2>
+      
         <div class="section-body publications">
-          <p class="placeholder">To be updated.</p>
+      
           <ol class="bibliography">
-            <!-- TECHNOLOGY TRANSFER TEMPLATE: publish only authorized information.
+      
+            <!-- 01. VLM-based Video Anomaly Analysis -->
             <li>
-              <div class="title">[Transferred technology title]</div>
-              <p class="entry-meta">[Transferring institution / Lab] → [Recipient company] · [Month Year]</p>
-              <p class="entry-description"><strong>Contribution:</strong> [Your individual research contribution]</p>
-              <div class="links"><a href="PUBLIC_RELATED_WORK_URL" target="_blank" rel="noopener">Related Work</a></div>
+      
+              <div class="title">
+                VLM-based anomaly analysis and efficient inference
+                for urban CCTV surveillance systems
+              </div>
+      
+              <p class="entry-meta">
+                <strong>Transferred to:</strong>
+                CUDO Communication Co., Ltd.
+              </p>
+      
+              <p class="entry-meta">
+                <strong>Contract Date:</strong>
+                July 2026
+              </p>
+      
             </li>
-            -->
+      
           </ol>
+      
         </div>
       </section>
+
+
+      
       <!-- 05 RESEARCH PROJECTS -->
       <section class="section" id="projects">
         <h2 class="section-title">Research Projects</h2>
