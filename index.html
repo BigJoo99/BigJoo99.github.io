@@ -57,7 +57,7 @@
     body.theme-luka .side-nav a { padding: 5px 10px; }
     body.theme-luka .side-nav a[aria-current="location"] { color: var(--luka-accent-text); }
     body.theme-luka .paper-entry { display: flex; align-items: flex-start; gap: 20px; }
-    body.theme-luka .paper-thumbnail { width: 200px; aspect-ratio: 16/10; object-fit: contain; flex-shrink: 0; border-radius: 6px; background: var(--luka-accent-soft); }
+    body.theme-luka .paper-thumbnail { width: 200px; aspect-ratio: 16/10; object-fit: contain; flex-shrink: 0; border-radius: 6px; background: var(--luka-bg); }
     body.theme-luka .pub-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     body.theme-luka .entry-meta { color: var(--luka-secondary); font-size: 14px; }
     body.theme-luka .section-body .entry-description { font-size: 14px; margin: 8px 0 0; }
@@ -122,8 +122,8 @@
     
     /* Under Review */
     body.theme-luka .pub-status.under-review {
-      color: #B45309;
-      background: #FFF3E0;
+      color: var(--luka-secondary);
+      background: transparent;
     }
     
     /* Under Review - Dark Mode */
@@ -305,19 +305,14 @@
       
                 <div class="links">
                   <span class="venue-badge">AAAI 2027</span>
-                  <span class="pub-status accepted">Accepted</span>
-      
-                  <!-- Activate after public release.
-                  <a href="PAPER_URL"
-                     target="_blank" rel="noopener">Paper</a>
-                  <a href="CODE_URL"
-                     target="_blank" rel="noopener">Code</a>
-                  <a href="PROJECT_URL"
-                     target="_blank" rel="noopener">Project</a>
-                  -->
-      
+                
+                  <a href="#" target="_blank" rel="noopener">Paper</a>
+                
+                  <a href="#" target="_blank" rel="noopener">arXiv</a>
+                
+                  <a href="#" target="_blank" rel="noopener">Project Page</a>
                 </div>
-      
+                      
               </div>
             </li>
       
@@ -358,7 +353,7 @@
                      target="_blank" rel="noopener">arXiv</a>
       
                   <a href="https://github.com/PerceptualAI-Lab/Awesome-Domain-Generalizable-Person-Re-ID"
-                     target="_blank" rel="noopener">Project</a>
+                     target="_blank" rel="noopener">Project Page</a>
                 </div>
       
               </div>
