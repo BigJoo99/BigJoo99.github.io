@@ -132,7 +132,14 @@
       vertical-align: super;
       line-height: 0;
     }
-
+    
+    body.theme-luka .theme-toggle .theme-icon-light {
+      display: block;
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+        
   </style>
 </head>
 <body class="theme-luka">
@@ -657,13 +664,20 @@
     (() => {
       const root = document.documentElement;
       const toggle = document.getElementById('themeToggle');
-      const icon = toggle.querySelector('i');
+      
       function updateTheme(dark) {
         root.dataset.theme = dark ? 'dark' : 'light';
+      
         toggle.setAttribute('aria-pressed', String(dark));
-        toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-        icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        toggle.setAttribute('aria-label',
+          dark ? 'Switch to light theme' : 'Switch to dark theme'
+        );
+      
+        toggle.innerHTML = dark
+          ? '<img src="assets/img/theme-light.png" class="theme-icon-light" alt="">'
+          : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
       }
+      
       updateTheme(root.dataset.theme === 'dark');
       toggle.addEventListener('click', () => {
         const dark = root.dataset.theme !== 'dark';
