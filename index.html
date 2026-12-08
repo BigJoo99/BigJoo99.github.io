@@ -312,7 +312,56 @@
         margin-top: 36px;
       }
     }
-        
+
+    
+    /* Research Projects - Card list */
+    body.theme-luka #projects .research-project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    /* Research Projects - Card */
+    body.theme-luka #projects .research-project-card {
+      padding: 20px 24px;
+      border: 1px solid var(--luka-hairline);
+      border-radius: 14px;
+      background: transparent;
+    }
+    
+    /* Research Projects - Title */
+    body.theme-luka #projects .research-project-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+    
+    /* Research Projects - Agency and period */
+    body.theme-luka #projects .research-project-card .entry-meta {
+      margin: 0 0 6px;
+    }
+    
+    /* Research Projects - Contribution */
+    body.theme-luka #projects .research-project-card .entry-description {
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    
+    /* Contribution label */
+    body.theme-luka #projects .entry-description strong {
+      color: var(--luka-accent-text);
+      font-weight: 600;
+    }
+    
+    /* Research Projects - Mobile */
+    @media (max-width: 600px) {
+      body.theme-luka #projects .research-project-card {
+        padding: 16px;
+      }
+    }
+
         
   </style>
   
