@@ -57,7 +57,7 @@
     body.theme-luka .side-nav a { padding: 5px 10px; }
     body.theme-luka .side-nav a[aria-current="location"] { color: var(--luka-accent-text); }
     body.theme-luka .paper-entry { display: flex; align-items: flex-start; gap: 20px; }
-    body.theme-luka .paper-thumbnail { width: 160px; aspect-ratio: 16/10; object-fit: contain; flex-shrink: 0; border-radius: 6px; background: var(--luka-accent-soft); }
+    body.theme-luka .paper-thumbnail { width: 200px; aspect-ratio: 16/10; object-fit: contain; flex-shrink: 0; border-radius: 6px; background: var(--luka-accent-soft); }
     body.theme-luka .pub-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     body.theme-luka .entry-meta { color: var(--luka-secondary); font-size: 14px; }
     body.theme-luka .section-body .entry-description { font-size: 14px; margin: 8px 0 0; }
@@ -89,6 +89,56 @@
     color: var(--luka-accent-text);
     font-weight: 700;
   }
+  
+    /* Publication categories */
+    body.theme-luka .section-body .publication-category {
+      color: var(--luka-accent-text);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 28px 0 16px;
+    }
+    
+    /* Publication legend */
+    body.theme-luka .section-body .publication-legend {
+      font-size: 13px;
+      color: var(--luka-secondary);
+      margin-bottom: 12px;
+    }
+    
+    /* Publication status */
+    body.theme-luka .pub-status {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    
+    /* Accepted */
+    body.theme-luka .pub-status.accepted {
+      color: var(--luka-accent-text);
+      background: var(--luka-accent-soft);
+    }
+    
+    /* Under Review */
+    body.theme-luka .pub-status.under-review {
+      color: #B45309;
+      background: #FFF3E0;
+    }
+    
+    /* Under Review - Dark Mode */
+    :root[data-theme="dark"] body.theme-luka .pub-status.under-review {
+      color: #FBBF24;
+      background: rgba(251, 191, 36, .12);
+    }
+    
+    /* Author superscripts */
+    body.theme-luka .publications .author sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
   </style>
 </head>
 <body class="theme-luka">
@@ -206,31 +256,244 @@
         </div>
       </section>
 
-      
       <!-- 02 PUBLICATIONS -->
       <section class="section" id="publications">
         <h2 class="section-title">Publications</h2>
+      
         <div class="section-body publications">
-          <p class="placeholder">To be updated.</p>
+      
+          <!-- Author Legend -->
+          <p class="publication-legend">
+            * Equal contribution &nbsp;&nbsp;
+            &dagger; Corresponding author
+          </p>
+      
+      
+          <!-- ============================ -->
+          <!-- International Publications   -->
+          <!-- ============================ -->
+      
+          <h3 class="subheading publication-category">
+            International Publications
+          </h3>
+      
           <ol class="bibliography">
-            <!-- PUBLICATION TEMPLATE: remove comment markers, replace values, duplicate li as needed.
+      
+            <!-- 01. CORE-VAD -->
             <li class="paper-entry">
-              <img class="paper-thumbnail" src="assets/img/papers/paper1.jpg" alt="Overview of the research" loading="lazy">
+      
+              <img class="paper-thumbnail"
+                   src="assets/img/papers/core-vad.png"
+                   alt="CORE-VAD framework"
+                   loading="lazy">
+      
               <div class="pub-content">
-                <div class="title">[Paper title]</div>
-                <div class="author">[Author A], <strong>Juhyun Park</strong>, [Author B]</div>
-                <div class="links">
-                  <span class="venue-badge">[Venue, Year]</span>
-                  <a href="PAPER_URL" target="_blank" rel="noopener">Paper</a>
-                  <a href="CODE_URL" target="_blank" rel="noopener">Code</a>
-                  <a href="PROJECT_URL" target="_blank" rel="noopener">Project</a>
+      
+                <div class="title">
+                  CORE-VAD: Context-Aware Video Anomaly Detection under Label Shift
                 </div>
+      
+                <div class="author">
+                  <strong>Juhyun Park<sup>*</sup></strong>,
+                  Giyeol Kim<sup>*</sup>,
+                  Chanho Eom<sup>&dagger;</sup>
+                </div>
+      
+                <p class="entry-meta">
+                  <em>AAAI Conference on Artificial Intelligence, 2027</em>
+                </p>
+      
+                <div class="links">
+                  <span class="venue-badge">AAAI 2027</span>
+                  <span class="pub-status accepted">Accepted</span>
+      
+                  <!-- Activate after public release.
+                  <a href="PAPER_URL"
+                     target="_blank" rel="noopener">Paper</a>
+                  <a href="CODE_URL"
+                     target="_blank" rel="noopener">Code</a>
+                  <a href="PROJECT_URL"
+                     target="_blank" rel="noopener">Project</a>
+                  -->
+      
+                </div>
+      
               </div>
             </li>
-            -->
+      
+      
+            <!-- 02. DG ReID Survey -->
+            <li class="paper-entry">
+      
+              <img class="paper-thumbnail"
+                   src="assets/img/papers/dg-reid-survey.png"
+                   alt="Taxonomy of domain generalizable person re-identification"
+                   loading="lazy">
+      
+              <div class="pub-content">
+      
+                <div class="title">
+                  Domain Generalization for Person Re-identification:
+                  A Survey Towards Domain-Agnostic Person Matching
+                </div>
+      
+                <div class="author">
+                  Hyeonseo Lee,
+                  <strong>Juhyun Park</strong>,
+                  Jihyong Oh,
+                  Chanho Eom<sup>&dagger;</sup>
+                </div>
+      
+                <p class="entry-meta">
+                  <em>Neurocomputing, Vol. 649, October 2025</em>
+                </p>
+      
+                <div class="links">
+                  <span class="venue-badge">Neurocomputing</span>
+      
+                  <a href="https://doi.org/10.1016/j.neucom.2025.130763"
+                     target="_blank" rel="noopener">Paper</a>
+      
+                  <a href="https://arxiv.org/abs/2506.12413"
+                     target="_blank" rel="noopener">arXiv</a>
+      
+                  <a href="https://github.com/PerceptualAI-Lab/Awesome-Domain-Generalizable-Person-Re-ID"
+                     target="_blank" rel="noopener">Project</a>
+                </div>
+      
+              </div>
+            </li>
+      
+      
+            <!-- 03. Surgical Phase Recognition -->
+            <li class="paper-entry">
+      
+              <img class="paper-thumbnail"
+                   src="assets/img/papers/surgical-phase.png"
+                   alt="Surgical phase recognition framework"
+                   loading="lazy">
+      
+              <div class="pub-content">
+      
+                <div class="title">
+                  Toward Deployment-ready Surgical Phase Recognition
+                  without Procedure-specific Retraining
+                </div>
+      
+                <div class="author">
+                  Yejong Joo<sup>*</sup>,
+                  Hyungyu Choi<sup>*</sup>,
+                  Gyuwon Han,
+                  <strong>Juhyun Park</strong>,
+                  Jonghyuk Ahn,
+                  Chanho Eom<sup>&dagger;</sup>
+                </div>
+      
+                <div class="links">
+                  <span class="pub-status under-review">
+                    Under Review
+                  </span>
+                </div>
+      
+              </div>
+            </li>
+      
           </ol>
+      
+      
+          <!-- ============================ -->
+          <!-- Domestic Publications        -->
+          <!-- ============================ -->
+      
+          <h3 class="subheading publication-category">
+            Domestic Publications
+          </h3>
+      
+          <ol class="bibliography">
+      
+            <!-- 01. Surgical Phase Recognition (Domestic) -->
+            <li class="paper-entry">
+      
+              <img class="paper-thumbnail"
+                   src="assets/img/papers/domestic-surgical-phase.png"
+                   alt="Training-free surgical phase recognition"
+                   loading="lazy">
+      
+              <div class="pub-content">
+      
+                <div class="title" lang="ko">
+                  수술 단계 인식을 위한 훈련이 필요없는 분포 기반 추론 연구
+                </div>
+      
+                <div class="author" lang="ko">
+                  주예종,
+                  최현규,
+                  <strong>박주현</strong>,
+                  한규원,
+                  권순형,
+                  엄찬호<sup>&dagger;</sup>
+                </div>
+      
+                <p class="entry-meta">
+                  <em>Summer Annual Conference of IEIE, June 2026</em>
+                </p>
+      
+                <div class="links">
+                  <span class="venue-badge">IEIE 2026</span>
+                  <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12992498"
+                     target="_blank" rel="noopener">Paper</a>
+                </div>
+      
+              </div>
+            </li>
+      
+      
+            <!-- 02. Metaverse Art Exhibition -->
+            <li class="paper-entry">
+      
+              <img class="paper-thumbnail"
+                   src="assets/img/papers/metaverse-art.png"
+                   alt="AI-based metaverse art exhibition platform"
+                   loading="lazy">
+      
+              <div class="pub-content">
+      
+                <div class="title" lang="ko">
+                  인공지능을 활용한 메타버스 기반 몰입형 예술 전시 플랫폼 구현
+                </div>
+      
+                <div class="author" lang="ko">
+                  <strong>박주현</strong>,
+                  황성태,
+                  김영채,
+                  김기열,
+                  이현서,
+                  한규원,
+                  장욱상,
+                  최종원,
+                  박진완,
+                  엄찬호<sup>&dagger;</sup>
+                </div>
+      
+                <p class="entry-meta">
+                  <em>Summer Annual Conference of IEIE, June 2025</em>
+                </p>
+      
+                <div class="links">
+                  <span class="venue-badge">IEIE 2025</span>
+      
+                  <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12332586"
+                     target="_blank" rel="noopener">Paper</a>
+                </div>
+      
+              </div>
+            </li>
+      
+          </ol>
+      
         </div>
       </section>
+
       <!-- 03 PATENTS -->
       <section class="section" id="patents">
         <h2 class="section-title">Patents</h2>
