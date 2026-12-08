@@ -244,6 +244,29 @@
     }
 
     
+    /* Teaching Assistant - Course title */
+    body.theme-luka #service .teaching-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    /* Teaching Assistant - Course level */
+    body.theme-luka #service .teaching-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--luka-accent-soft);
+      color: var(--luka-accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    
   </style>
   
 </head>
@@ -827,27 +850,101 @@
       </section>
 
 
-      
+    
+
       <!-- 07 ACADEMIC SERVICE -->
       <section class="section" id="service">
         <h2 class="section-title">Academic Service</h2>
+      
         <div class="section-body publications">
+      
+          <!-- ============================ -->
+          <!-- Reviewer                     -->
+          <!-- ============================ -->
+      
           <h3 class="subheading">Reviewer</h3>
-          <p class="placeholder">To be updated.</p>
-          <ol class="bibliography">
-            <!-- REVIEWER TEMPLATE
-            <li><div class="title">[Conference or journal name]</div><p class="entry-meta">[Conference Reviewer / Journal Reviewer] · [Year]</p></li>
-            -->
-          </ol>
+      
+          <div class="reviewer-group">
+      
+            <p class="reviewer-category">Conference</p>
+      
+            <div class="reviewer-list">
+              <span class="reviewer-badge">AAAI 2027</span>
+              <span class="reviewer-badge">ECCV 2026</span>
+              <span class="reviewer-badge">CVPR 2026</span>
+              <span class="reviewer-badge">NeurIPS 2025</span>
+              <span class="reviewer-badge">ICCV 2025</span>
+            </div>
+      
+          </div>
+      
+          <div class="reviewer-group">
+      
+            <p class="reviewer-category">Journal</p>
+      
+            <div class="reviewer-list">
+              <span class="reviewer-badge">IJCV 2025</span>
+              <span class="reviewer-badge">TCSVT 2024</span>
+            </div>
+      
+          </div>
+      
+      
+          <!-- ============================ -->
+          <!-- Teaching Assistant           -->
+          <!-- ============================ -->
+      
           <h3 class="subheading">Teaching Assistant</h3>
-          <p class="placeholder">To be updated.</p>
+      
           <ol class="bibliography">
-            <!-- TA TEMPLATE
-            <li><div class="title">[Course title]</div><p class="entry-meta">[University] · [Spring/Fall YYYY]</p></li>
-            -->
+      
+            <!-- 01. Deep Learning System Design -->
+            <li>
+      
+              <div class="title teaching-title">
+                <span>Deep Learning System Design (58761)</span>
+                <span class="teaching-badge">Graduate</span>
+              </div>
+      
+              <p class="entry-meta">
+                Chung-Ang University &middot; Fall 2026
+              </p>
+      
+              <p class="entry-meta">
+                Instructor: Prof.
+                <a href="https://pailab.cau.ac.kr/#professor"
+                   target="_blank" rel="noopener">Chanho Eom</a>
+              </p>
+      
+            </li>
+      
+      
+            <!-- 02. Artificial Intelligence -->
+            <li>
+      
+              <div class="title teaching-title">
+                <span>Artificial Intelligence (17182)</span>
+                <span class="teaching-badge">Undergraduate</span>
+              </div>
+      
+              <p class="entry-meta">
+                Chung-Ang University &middot; Fall 2024
+              </p>
+      
+              <p class="entry-meta">
+                Instructor: Prof.
+                <a href="https://pailab.cau.ac.kr/#professor"
+                   target="_blank" rel="noopener">Chanho Eom</a>
+              </p>
+      
+            </li>
+      
           </ol>
+      
         </div>
-      </section>
+</section>
+
+      
     </main>
     <footer class="site-footer">
       <p>&copy; <span id="copyrightYear">2026</span> Juhyun Park.<br>
