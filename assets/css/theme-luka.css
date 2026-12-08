@@ -929,3 +929,11 @@ body.theme-luka .template-credit {
     transition: none;
   }
 }
+
+/* Rectangular profile photo */
+body.theme-luka .image.avatar img {
+  border-radius: 0;
+  height: auto;
+  object-fit: contain;
+  box-shadow: none;
+}
