@@ -126,12 +126,6 @@
       background: transparent;
     }
     
-    /* Under Review - Dark Mode */
-    :root[data-theme="dark"] body.theme-luka .pub-status.under-review {
-      color: #FBBF24;
-      background: rgba(251, 191, 36, .12);
-    }
-    
     /* Author superscripts */
     body.theme-luka .publications .author sup {
       font-size: 0.75em;
@@ -494,20 +488,81 @@
       <!-- 03 PATENTS -->
       <section class="section" id="patents">
         <h2 class="section-title">Patents</h2>
+      
         <div class="section-body publications">
-          <p class="placeholder">To be updated.</p>
+      
           <ol class="bibliography">
-            <!-- PATENT TEMPLATE: use correct inventor order, status, and official number.
+      
+            <!-- 01. US Patent -->
             <li>
-              <div class="title">[Patent title]</div>
-              <div class="author">[Inventor A], <strong>Juhyun Park</strong>, [Inventor B]</div>
-              <p class="entry-meta">[Country] Patent [Application/Registration] No. [Number] · [Date]</p>
-              <div class="links"><span class="venue-badge">[Filed or Granted]</span><a href="PUBLIC_PATENT_URL" target="_blank" rel="noopener">Patent</a></div>
+      
+              <div class="title">
+                <span role="img" aria-label="United States">🇺🇸</span>
+                Apparatus and Method for Video Anomaly Detection
+              </div>
+      
+              <div class="author">
+                Chanho Eom,
+                <strong>Juhyun Park</strong>,
+                Giyeol Kim
+              </div>
+      
+              <p class="entry-meta">
+                US Application No. 19/839,412
+                &middot; October 14, 2026
+              </p>
+      
+              <p class="entry-meta">
+                Chung-Ang University Industry-Academic
+                Cooperation Foundation
+              </p>
+      
+              <div class="links">
+                <span class="venue-badge">Applied</span>
+              </div>
+      
             </li>
-            -->
+      
+      
+            <!-- 02. Korean Patent -->
+            <li>
+      
+              <div class="title" lang="ko">
+                <span role="img" aria-label="South Korea">🇰🇷</span>
+                비디오 이상 탐지 장치 및 방법
+              </div>
+      
+              <p class="entry-meta">
+                Apparatus and Method for Video Anomaly Detection
+              </p>
+      
+              <div class="author" lang="ko">
+                엄찬호,
+                <strong>박주현</strong>,
+                김기열
+              </div>
+      
+              <p class="entry-meta">
+                KR Application No. 10-2026-0083329
+                &middot; May 8, 2026
+              </p>
+      
+              <p class="entry-meta">
+                Chung-Ang University Industry-Academic
+                Cooperation Foundation
+              </p>
+      
+              <div class="links">
+                <span class="venue-badge">Applied</span>
+              </div>
+      
+            </li>
+      
           </ol>
+      
         </div>
       </section>
+
       <!-- 04 TECHNOLOGY TRANSFER -->
       <section class="section" id="technology-transfer">
         <h2 class="section-title">Technology Transfer</h2>
