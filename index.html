@@ -165,6 +165,21 @@
       color: var(--luka-accent-text);
     }
 
+    /* Custom arXiv icon */
+    body.theme-luka #publications .links .arxiv-icon {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      vertical-align: middle;
+      flex-shrink: 0;
+      mix-blend-mode: multiply;
+    }
+    
+    /* arXiv icon - Dark Mode */
+    :root[data-theme="dark"] body.theme-luka #publications .links .arxiv-icon {
+      filter: invert(1) grayscale(1);
+      mix-blend-mode: screen;
+    }
     
   </style>
 </head>
@@ -340,7 +355,8 @@
                   </a>
                 
                   <a href="#" target="_blank" rel="noopener">
-                    <i class="ai ai-arxiv" aria-hidden="true"></i>
+                    <img src="assets/img/arxiv-icon.png"
+                         class="arxiv-icon" alt="">
                     arXiv
                   </a>
                 
@@ -386,21 +402,32 @@
                 <p class="entry-meta">
                   <em>Neurocomputing, Vol. 649, October 2025</em>
                 </p>
-      
+              
                 <div class="links">
+                
                   <span class="venue-badge">Neurocomputing</span>
-      
+                
                   <a href="https://doi.org/10.1016/j.neucom.2025.130763"
-                     target="_blank" rel="noopener">Paper</a>
-      
+                     target="_blank" rel="noopener">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    Paper
+                  </a>
+                
                   <a href="https://arxiv.org/abs/2506.12413"
-                     target="_blank" rel="noopener">arXiv</a>
-      
+                     target="_blank" rel="noopener">
+                    <img src="assets/img/arxiv-icon.png"
+                       class="arxiv-icon" alt="">
+                    arXiv
+                  </a>
+                
                   <a href="https://github.com/PerceptualAI-Lab/Awesome-Domain-Generalizable-Person-Re-ID"
-                     target="_blank" rel="noopener">Project Page</a>
+                     target="_blank" rel="noopener">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    Project Page
+                  </a>
+                
                 </div>
-      
-              </div>
+
             </li>
       
       
@@ -480,7 +507,9 @@
                 <div class="links">
                   <span class="venue-badge">IEIE 2026</span>
                   <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12992498"
-                     target="_blank" rel="noopener">Paper</a>
+                     target="_blank" rel="noopener">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    Paper</a>
                 </div>
       
               </div>
@@ -522,7 +551,9 @@
                   <span class="venue-badge">IEIE 2025</span>
       
                   <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12332586"
-                     target="_blank" rel="noopener">Paper</a>
+                     target="_blank" rel="noopener">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    Paper</a>
                 </div>
       
               </div>
