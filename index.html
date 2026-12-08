@@ -301,7 +301,19 @@
       flex-shrink: 0;
     }
 
+    /* Spacing between main sections */
+    body.theme-luka .content > .section + .section {
+      margin-top: 56px;
+    }
     
+        /* Section spacing - Mobile */
+    @media (max-width: 600px) {
+      body.theme-luka .content > .section + .section {
+        margin-top: 36px;
+      }
+    }
+        
+        
   </style>
   
 </head>
