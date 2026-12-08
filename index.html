@@ -1,395 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <title>Your Name - Homepage</title>
-
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A minimal academic homepage template for researchers, students, and creators.">
-  <meta name="keywords" content="academic homepage, personal website, portfolio, researcher, student">
-
-  <!-- Social preview: fill these in so links to your site get a preview card -->
+  <title>Ju Hyun Park | Computer Vision Researcher</title>
+  <meta name="description" content="Academic homepage of Ju Hyun Park, computer vision researcher.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Your Name">
-  <meta property="og:description" content="Your role at your institution. One line about what you work on.">
+  <meta property="og:title" content="Ju Hyun Park">
+  <meta property="og:description" content="Computer vision researcher.">
+  <meta property="og:url" content="https://bigjoo99.github.io/">
   <meta name="twitter:card" content="summary">
-
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-
-  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
   <script>
-    (function() {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.documentElement.classList.add('js');
-    })();
+    // Light by default; remember the visitor's manual choice.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch (_) { document.documentElement.dataset.theme = 'light'; }
   </script>
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
-  <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="assets/css/theme-luka.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+  <!-- Keep the original Luka stylesheet. The following overrides are intentional. -->
+  <link rel="stylesheet" href="assets/css/theme-luka.css?v=2">
+  <style>
+    /* CUSTOM COLORS: White & CAU-inspired blue */
+    :root, :root[data-theme="light"] {
+      --luka-bg: #FFFFFF;
+      --luka-surface: #FFFFFF;
+      --luka-text: #334155;
+      --luka-heading: #1E293B;
+      --luka-secondary: #64748B;
+      --luka-accent: #5BA9E6;
+      --luka-accent-text: #2155A4;
+      --luka-accent-soft: #EDF6FF;
+      --luka-hairline: #DCE7F2;
+      --luka-border: rgba(33,85,164,.2);
+      --luka-card-shadow: rgba(33,85,164,.10);
+    }
+    :root[data-theme="dark"] {
+      --luka-bg: #111B29;
+      --luka-surface: #172537;
+      --luka-text: #D7E2EF;
+      --luka-heading: #F0F6FF;
+      --luka-secondary: #A9BDD2;
+      --luka-accent: #5BA9E6;
+      --luka-accent-text: #91C9F9;
+      --luka-accent-soft: rgba(91,169,230,.14);
+      --luka-hairline: #2A3D53;
+      --luka-border: #3D5977;
+      --luka-card-shadow: rgba(0,0,0,.28);
+    }
+    body.theme-luka .social-icons a:hover { color: #142C49; }
+    body.theme-luka .side-nav { width: 204px; }
+    body.theme-luka .side-nav a { padding: 5px 10px; }
+    body.theme-luka .side-nav a[aria-current="location"] { color: var(--luka-accent-text); }
+    body.theme-luka .paper-entry { display: flex; align-items: flex-start; gap: 20px; }
+    body.theme-luka .paper-thumbnail { width: 160px; aspect-ratio: 16/10; object-fit: contain; flex-shrink: 0; border-radius: 6px; background: var(--luka-accent-soft); }
+    body.theme-luka .pub-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    body.theme-luka .entry-meta { color: var(--luka-secondary); font-size: 14px; }
+    body.theme-luka .section-body .entry-description { font-size: 14px; margin: 8px 0 0; }
+    body.theme-luka .section-body .entry-meta { margin: 4px 0; }
+    body.theme-luka .section-body .subheading { font-size: 16px; font-family: var(--luka-font-sans); margin: 24px 0 8px; }
+    body.theme-luka .section-body .subheading:first-child { margin-top: 0; }
+    body.theme-luka .exp-list { gap: 20px; }
+    body.theme-luka .exp-period { align-self: start; }
+    body.theme-luka .placeholder { color: var(--luka-secondary); font-style: italic; font-size: 14px; }
+    body.theme-luka .section { opacity: 1; transform: none; }
+    body.theme-luka .section-title { overflow-wrap: anywhere; }
+    @media (min-width: 1081px) {
+      body.theme-luka .sidebar { scrollbar-width: thin; }
+      body.theme-luka .side-nav { display: flex; margin-top: 18px; padding-top: 12px; }
+    }
+    @media (max-width: 1080px) {
+      body.theme-luka .side-nav { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; max-width: 680px; margin: 20px auto 0; padding: 12px 0 0; }
+    }
+    @media (max-width: 600px) {
+      body.theme-luka .paper-entry { flex-direction: column; gap: 12px; }
+      body.theme-luka .paper-thumbnail { width: 100%; max-width: 280px; }
+      body.theme-luka .exp-period { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body.theme-luka *, body.theme-luka *::before, body.theme-luka *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
-
 <body class="theme-luka">
-
-  <!-- Top Navigation Bar -->
-  <nav class="top-nav">
+  <nav class="top-nav" aria-label="Main navigation">
     <div class="nav-container">
-      <div class="nav-left">
-        <a href="./">Home</a>
-      </div>
+      <div class="nav-left"><a href="./">Home</a></div>
       <div class="nav-right">
-        <a class="nav-link" href="blog/">Blog</a>
-        <a class="nav-link" href="#" target="_blank" rel="noopener">CV</a>
-        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
+        <!-- CV: after uploading assets/cv/CV.pdf, remove this comment around the link.
+        <a class="nav-link" href="assets/cv/CV.pdf" target="_blank" rel="noopener">CV</a>
+        -->
+        <button id="themeToggle" class="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
       </div>
     </div>
   </nav>
-
   <div class="wrapper">
-    <!-- Sidebar / Header -->
     <header class="sidebar">
       <div class="profile-card">
-        <a class="image avatar"><img src="assets/img/avatar.svg" alt="Profile avatar" width="200" height="200"></a>
-
-        <h1 class="site-name">Your Name</h1>
-        <!-- Optional second line, e.g. your name in another script:
-        <p class="site-name-cn">你的名字</p>
-        -->
-
-        <p class="site-tagline">
-          <span>Your Role, Your Lab or Company</span>
-          <span>Your Degree, Your University</span>
-        </p>
-
+        <!-- PROFILE PHOTO: upload profile.jpg to assets/img/ and change avatar.svg below. -->
+        <div class="image avatar"><img src="assets/img/avatar.svg" alt="Profile avatar" width="200" height="200"></div>
+        <h1 class="site-name">Ju Hyun Park</h1>
+        <p class="site-tagline"><span>Computer Vision Researcher</span><!-- <span>[University / Lab]</span> --></p>
         <div class="social-icons">
-          <a href="mailto:your.email@example.com" title="Email" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-          <a href="https://scholar.google.com/" title="Google Scholar" aria-label="Google Scholar">
-            <i class="ai ai-google-scholar"></i>
-          </a>
-          <a href="https://github.com/yourname" title="GitHub" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/" title="LinkedIn" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="blog/" title="Blog" aria-label="Blog">
-            <i class="fa-solid fa-rss"></i>
-          </a>
+          <!-- Replace placeholders and uncomment only links you want to publish.
+          <a href="mailto:YOUR_EMAIL" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+          <a href="YOUR_SCHOLAR_URL" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+          -->
+          <a href="https://github.com/BigJoo99" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <!-- <a href="YOUR_LINKEDIN_URL" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a> -->
         </div>
       </div>
-
-      <!-- Section nav: each link must match the id of a .section below -->
       <nav class="side-nav" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#about">About Me</a>
         <a href="#publications">Publications</a>
-        <a href="#awards">Awards</a>
+        <a href="#patents">Patents</a>
+        <a href="#technology-transfer">Technology Transfer</a>
+        <a href="#projects">Research Projects</a>
+        <a href="#education">Education</a>
+        <a href="#service">Academic Service</a>
       </nav>
     </header>
-
-    <!-- Main Content -->
-    <section class="content">
-
-      <!-- About Me -->
-      <div class="section" id="about">
+    <main class="content">
+      <!-- 01 ABOUT ME -->
+      <section class="section" id="about">
         <h2 class="section-title">About Me</h2>
         <div class="section-body">
-          <p>Hello! I am <strong>Your Name</strong>, a student / researcher / engineer working on topics that matter to you. This template is designed to make personal academic websites clean, readable, and easy to adapt.</p>
-
-          <p>You can use this section to briefly introduce your background, research interests, and current affiliations, with links to <a href="#">your lab</a> or to <a href="#">Prof. <strong>Advisor Name</strong></a>. Keep it concise and personal.</p>
-
-          <p class="opportunity-note"><strong>Open to collaborations:</strong> Use this highlighted note for one thing you want visitors to notice, such as what you are looking for. Reach out via <a href="mailto:your.email@example.com">email</a>.</p>
-
+          <p>Hello! I am <strong>Ju Hyun Park</strong>, a researcher interested in computer vision.</p>
+          <!-- Add your affiliation, advisor, and specific research interests here.
+          <p>I am a master's student in [Department] at <a href="UNIVERSITY_URL">[University]</a>, advised by <a href="ADVISOR_URL">Prof. [Name]</a>.</p>
+          <p>My research interests include [Topic 1], [Topic 2], and [Topic 3].</p>
+          -->
+          <!-- CV: uncomment after uploading your PDF.
           <div class="cv-row">
-            <a class="btn-cv" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Download my CV</a>
-            <span class="cv-updated">Updated: Month Year</span>
+            <a class="btn-cv" href="assets/cv/CV.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download my CV</a>
+            <span class="cv-updated">Updated: [Month Year]</span>
           </div>
+          -->
         </div>
-      </div>
-
-      <!-- Education -->
-      <div class="section" id="education">
+      </section>
+      <!-- 02 PUBLICATIONS -->
+      <section class="section" id="publications">
+        <h2 class="section-title">Publications</h2>
+        <div class="section-body publications">
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- PUBLICATION TEMPLATE: remove comment markers, replace values, duplicate li as needed.
+            <li class="paper-entry">
+              <img class="paper-thumbnail" src="assets/img/papers/paper1.jpg" alt="Overview of the research" loading="lazy">
+              <div class="pub-content">
+                <div class="title">[Paper title]</div>
+                <div class="author">[Author A], <strong>Ju Hyun Park</strong>, [Author B]</div>
+                <div class="links">
+                  <span class="venue-badge">[Venue, Year]</span>
+                  <a href="PAPER_URL" target="_blank" rel="noopener">Paper</a>
+                  <a href="CODE_URL" target="_blank" rel="noopener">Code</a>
+                  <a href="PROJECT_URL" target="_blank" rel="noopener">Project</a>
+                </div>
+              </div>
+            </li>
+            -->
+          </ol>
+        </div>
+      </section>
+      <!-- 03 PATENTS -->
+      <section class="section" id="patents">
+        <h2 class="section-title">Patents</h2>
+        <div class="section-body publications">
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- PATENT TEMPLATE: use correct inventor order, status, and official number.
+            <li>
+              <div class="title">[Patent title]</div>
+              <div class="author">[Inventor A], <strong>Ju Hyun Park</strong>, [Inventor B]</div>
+              <p class="entry-meta">[Country] Patent [Application/Registration] No. [Number] · [Date]</p>
+              <div class="links"><span class="venue-badge">[Filed or Granted]</span><a href="PUBLIC_PATENT_URL" target="_blank" rel="noopener">Patent</a></div>
+            </li>
+            -->
+          </ol>
+        </div>
+      </section>
+      <!-- 04 TECHNOLOGY TRANSFER -->
+      <section class="section" id="technology-transfer">
+        <h2 class="section-title">Technology Transfer</h2>
+        <div class="section-body publications">
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- TECHNOLOGY TRANSFER TEMPLATE: publish only authorized information.
+            <li>
+              <div class="title">[Transferred technology title]</div>
+              <p class="entry-meta">[Transferring institution / Lab] → [Recipient company] · [Month Year]</p>
+              <p class="entry-description"><strong>Contribution:</strong> [Your individual research contribution]</p>
+              <div class="links"><a href="PUBLIC_RELATED_WORK_URL" target="_blank" rel="noopener">Related Work</a></div>
+            </li>
+            -->
+          </ol>
+        </div>
+      </section>
+      <!-- 05 RESEARCH PROJECTS -->
+      <section class="section" id="projects">
+        <h2 class="section-title">Research Projects</h2>
+        <div class="section-body publications">
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- RESEARCH PROJECT TEMPLATE: distinguish project dates from participation dates.
+            <li>
+              <div class="title">[Official national R&amp;D project title]</div>
+              <p class="entry-meta">[Funding agency] · [Project period]</p>
+              <p class="entry-meta">Role: [Your role] · Participation: [Your participation period]</p>
+              <p class="entry-description"><strong>Contribution:</strong> [Your research tasks and contributions]</p>
+            </li>
+            -->
+          </ol>
+        </div>
+      </section>
+      <!-- 06 EDUCATION -->
+      <section class="section" id="education">
         <h2 class="section-title">Education</h2>
         <div class="section-body">
+          <p class="placeholder">To be updated.</p>
           <div class="exp-list">
+            <!-- EDUCATION TEMPLATE: list latest degree first. Replace institution.svg after uploading your university logo.
             <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
+              <img src="assets/img/institution.svg" alt="University logo" class="institution-logo" loading="lazy">
               <div class="experience-content">
-                <p class="exp-title">Your University</p>
-                <p class="exp-detail">B.S. / M.S. / Ph.D. in Your Major</p>
-                <p class="exp-period">2022 – 2026</p>
+                <p class="exp-title">[University]</p>
+                <p class="exp-detail">[M.S. degree / Major]</p>
+                <p class="exp-detail">Advisor: Prof. [Name]</p>
+                <p class="exp-period">[YYYY.MM – Present or end date]</p>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Experience: the first entry is always visible, the ones inside .exp-more
-           are hidden behind the "Show more" button. To show everything, move all
-           entries out of .exp-more and delete the button. -->
-      <div class="section" id="experience">
-        <h2 class="section-title">Experience</h2>
-        <div class="section-body">
-          <div class="exp-list timeline collapsed" id="expList">
-
             <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
+              <img src="assets/img/institution.svg" alt="University logo" class="institution-logo" loading="lazy">
               <div class="experience-content">
-                <p class="exp-title">Research Lab / Company Name</p>
-                <p class="exp-detail">Research Intern / Engineer / Assistant</p>
-                <p class="exp-period">2025 – Present</p>
+                <p class="exp-title">[University]</p>
+                <p class="exp-detail">[B.S. degree / Major]</p>
+                <p class="exp-period">[YYYY.MM – YYYY.MM]</p>
               </div>
             </div>
-
-            <div class="exp-more" id="expMore">
-              <div class="exp-more-inner">
-
-                <div class="experience-item">
-                  <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
-                  <div class="experience-content">
-                    <p class="exp-title">Previous Institution</p>
-                    <p class="exp-detail">Research Intern / Teaching Assistant</p>
-                    <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
-                    <p class="exp-period">2024 – 2025</p>
-                  </div>
-                </div>
-
-                <div class="experience-item">
-                  <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
-                  <div class="experience-content">
-                    <p class="exp-title">Earlier Institution</p>
-                    <p class="exp-detail">Undergraduate Research Assistant</p>
-                    <p class="exp-period">2023 – 2024</p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-          <button class="exp-toggle" id="expToggle" type="button" aria-expanded="false" aria-controls="expMore">
-            <span class="exp-toggle-label">Show more</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Projects: add class "featured" to make a card span the full width.
-           A star chip with data-repo="owner/repo" shows the live GitHub star count. -->
-      <div class="section" id="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="section-body">
-          <div class="project-grid">
-
-            <div class="project-card featured">
-              <div class="project-head">
-                <a class="project-title" href="https://wzsyyh.github.io/luka-homepage-template/">Featured Project</a>
-                <a class="star-chip" href="https://github.com/wzsyyh/luka-homepage-template" target="_blank" rel="noopener" data-repo="wzsyyh/luka-homepage-template" title="GitHub repository" aria-label="Featured Project on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
-              </div>
-              <p class="project-desc">A short summary describing what this project does and why it matters. The whole card links to the project page; the chip on the right links to the repository and shows its star count.</p>
-            </div>
-
-            <div class="project-card">
-              <div class="project-head">
-                <a class="project-title" href="#">Project Name</a>
-                <a class="star-chip" href="https://github.com/yourname/project-name" target="_blank" rel="noopener" title="GitHub repository" aria-label="Project Name on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
-              </div>
-              <p class="project-desc">One or two lines about the project, its goal, and your role in it.</p>
-            </div>
-
-            <div class="project-card">
-              <div class="project-head">
-                <a class="project-title" href="#">Another Project</a>
-                <a class="star-chip" href="https://github.com/yourname/another-project" target="_blank" rel="noopener" title="GitHub repository" aria-label="Another Project on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
-              </div>
-              <p class="project-desc">One or two lines about the project, its goal, and your role in it.</p>
-            </div>
-
+            -->
           </div>
         </div>
-      </div>
-
-      <!-- Publications -->
-      <div class="section" id="publications">
-        <h2 class="section-title">Publications</h2>
-        <div class="section-body">
-          <div class="publications">
-            <ol class="bibliography">
-
-              <li>
-                <div class="pub-content">
-                  <div class="title">Paper Title Goes Here: A Subtitle That Says What the Paper Is About</div>
-                  <div class="author"><strong>Your Name</strong>, <a href="#">Coauthor A</a>, Coauthor B, <a href="#">Advisor Name</a></div>
-                  <div class="links">
-                    <span class="venue-badge">Venue 2026</span>
-                    <a href="#"><i class="fa-solid fa-file-lines"></i>Paper</a>
-                    <a href="#"><i class="fa-solid fa-code"></i>Code</a>
-                    <a href="#"><i class="fa-solid fa-globe"></i>Project</a>
-                  </div>
-                </div>
-              </li>
-
-              <li>
-                <div class="pub-content">
-                  <div class="title">Another Paper Title</div>
-                  <div class="author">Coauthor A, <strong>Your Name</strong>, Coauthor B</div>
-                  <div class="links">
-                    <span class="venue-badge">arXiv</span>
-                    <a href="#"><i class="fa-solid fa-file-lines"></i>Paper</a>
-                    <a href="#"><i class="fa-solid fa-code"></i>Code</a>
-                  </div>
-                </div>
-              </li>
-
-            </ol>
-          </div>
+      </section>
+      <!-- 07 ACADEMIC SERVICE -->
+      <section class="section" id="service">
+        <h2 class="section-title">Academic Service</h2>
+        <div class="section-body publications">
+          <h3 class="subheading">Reviewer</h3>
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- REVIEWER TEMPLATE
+            <li><div class="title">[Conference or journal name]</div><p class="entry-meta">[Conference Reviewer / Journal Reviewer] · [Year]</p></li>
+            -->
+          </ol>
+          <h3 class="subheading">Teaching Assistant</h3>
+          <p class="placeholder">To be updated.</p>
+          <ol class="bibliography">
+            <!-- TA TEMPLATE
+            <li><div class="title">[Course title]</div><p class="entry-meta">[University] · [Spring/Fall YYYY]</p></li>
+            -->
+          </ol>
         </div>
-      </div>
-
-      <!-- Awards -->
-      <div class="section" id="awards">
-        <h2 class="section-title">Awards</h2>
-        <div class="section-body">
-          <div class="awards-grid">
-            <div class="award-item">
-              <span class="award-icon">🏅</span>
-              <div class="award-text"><strong><a href="#">Competition</a>: Award Name</strong></div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon">🥇</span>
-              <div class="award-text"><strong>Scholarship / Honor (Year)</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
+      </section>
+    </main>
     <footer class="site-footer">
-      <p>
-        &copy; 2026 Your Name. All rights reserved.
-        <br>
-        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      <p>&copy; <span id="copyrightYear">2026</span> Ju Hyun Park.<br>
+        <span class="template-credit">Based on <a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a>.</span>
       </p>
     </footer>
   </div>
-
-  <script src="assets/js/scale.fix.js"></script>
-  <script src="assets/js/theme.js"></script>
   <script>
-    (function() {
-      // Intersection Observer for fade-in animations
-      const sections = document.querySelectorAll('.section');
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        sections.forEach(function(el) {
-          observer.observe(el);
-        });
-      } else {
-        sections.forEach(function(el) {
-          el.classList.add('visible');
-        });
+    // Local theme control. Does not depend on an external icon script.
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const icon = toggle.querySelector('i');
+      function updateTheme(dark) {
+        root.dataset.theme = dark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
       }
-
-      // Experience: only the latest entry is shown until expanded
-      const expList = document.getElementById('expList');
-      const expToggle = document.getElementById('expToggle');
-      if (expList && expToggle) {
-        const expLabel = expToggle.querySelector('.exp-toggle-label');
-        const expHiddenCount = expList.querySelectorAll('.exp-more .experience-item').length;
-
-        function setExpanded(expanded) {
-          expList.classList.toggle('collapsed', !expanded);
-          expToggle.setAttribute('aria-expanded', expanded);
-          expLabel.textContent = expanded ? 'Show less' : 'Show ' + expHiddenCount + ' more';
-        }
-
-        setExpanded(false);
-        expToggle.addEventListener('click', () => {
-          setExpanded(expList.classList.contains('collapsed'));
-        });
-      }
-
-      // Sidebar nav: highlight the section currently being read
-      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
-      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
-      let ticking = false;
-
-      function updateActiveNav() {
-        ticking = false;
-        let current = 0;
-        navTargets.forEach((el, i) => {
-          if (el && el.getBoundingClientRect().top <= 140) current = i;
-        });
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-          current = navTargets.length - 1;
-        }
-        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
-      }
-
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateActiveNav);
-        }
-      }, { passive: true });
-      updateActiveNav();
-
-      // GitHub star counts; the chip stays a plain GitHub link if the lookup fails
-      document.querySelectorAll('.star-chip[data-repo]').forEach((chip) => {
-        const key = 'stars:' + chip.dataset.repo;
-
-        function show(value) {
-          chip.querySelector('.star-num').textContent = value;
-          chip.querySelector('.star-count').hidden = false;
-        }
-
-        let cached = null;
-        try { cached = sessionStorage.getItem(key); } catch (e) {}
-        if (cached) {
-          show(cached);
-          return;
-        }
-
-        fetch('https://img.shields.io/github/stars/' + chip.dataset.repo + '.json')
-          .then((res) => res.ok ? res.json() : Promise.reject())
-          .then((data) => {
-            if (!/^[\d.]+k?$/i.test(data.value)) return;
-            show(data.value);
-            try { sessionStorage.setItem(key, data.value); } catch (e) {}
-          })
-          .catch(() => {});
+      updateTheme(root.dataset.theme === 'dark');
+      toggle.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        updateTheme(dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
       });
+      document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+      const links = [...document.querySelectorAll('.side-nav a')];
+      const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+      let scheduled = false;
+      function updateNavigation() {
+        scheduled = false;
+        let active = 0;
+        sections.forEach((section, i) => {
+          if (section && section.getBoundingClientRect().top <= 140) active = i;
+        });
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = links.length - 1;
+        links.forEach((link, i) => {
+          link.classList.toggle('active', i === active);
+          if (i === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      function scheduleUpdate() {
+        if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); }
+      }
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('load', scheduleUpdate);
+      updateNavigation();
     })();
   </script>
-
 </body>
-
 </html>
