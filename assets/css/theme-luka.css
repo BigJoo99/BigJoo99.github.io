@@ -4,20 +4,24 @@
    ============================================ */
 
 :root {
-  --luka-bg: #FAF9F7;
+  --luka-bg: #FFFFFF;
   --luka-surface: #FFFFFF;
-  --luka-text: #3D3929;
-  --luka-heading: #2B2819;
-  --luka-secondary: #756E61;
-  --luka-accent: #C2714F;        /* decorative fills: dots, hover backgrounds */
-  --luka-accent-text: #AD5B3A;   /* text and links: higher contrast */
-  --luka-accent-soft: rgba(194, 113, 79, 0.10);
-  --luka-hairline: rgba(61, 57, 41, 0.11);
-  --luka-border: rgba(194, 113, 79, 0.2);
-  --luka-card-shadow: rgba(194, 113, 79, 0.15);
+  --luka-text: #334155;
+  --luka-heading: #1E293B;
+  --luka-secondary: #64748B;
+
+  --luka-accent: #5BA9E6;
+  --luka-accent-text: #2155A4;
+  --luka-accent-soft: #EDF6FF;
+
+  --luka-hairline: rgba(33, 85, 164, 0.12);
+  --luka-border: rgba(33, 85, 164, 0.20);
+  --luka-card-shadow: rgba(33, 85, 164, 0.10);
+
   --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
   --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
 }
+
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
